@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Điều kiện tàu đến cảng – Form A</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- MUI Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet">
+
+    <style>
+        body {
+            background: #f3f4f6;
+            font-size: .9rem;
+        }
+
+        .card {
+            border-radius: 10px;
+            border: 1px solid #e5e7eb;
+            transition: box-shadow .2s ease, transform .15s ease;
+        }
+
+        .card:hover {
+            box-shadow: 0 10px 26px rgba(0, 0, 0, .06);
+        }
+
+        .card:focus-within {
+            border-left: 4px solid #2563eb;
+            background: linear-gradient(90deg, #f8fafc, #fff);
+        }
+
+        .section-title {
+            font-weight: 600;
+            margin-bottom: .75rem;
+            display: flex;
+            align-items: center;
+            gap: .5rem;
+            color: #1f2937;
+        }
+
+        .section-title .badge {
+            background: linear-gradient(135deg, #2563eb, #1e40af);
+            font-size: .7rem;
+        }
+
+        .material-symbols-outlined {
+            font-size: 20px;
+            color: #2563eb;
+            transition: transform .2s ease;
+        }
+
+        .card:focus-within .material-symbols-outlined {
+            transform: scale(1.15);
+        }
+
+        .form-control {
+            border-radius: 8px;
+        }
+
+        .form-control:focus {
+            border-color: #2563eb;
+            box-shadow: 0 0 0 .15rem rgba(37, 99, 235, .15);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #2563eb, #1e40af);
+            border: none;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 18px rgba(37, 99, 235, .35);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container-fluid my-3">
+        <form id="reportForm" class="needs-validation" novalidate>
+
+            <!-- HEADER -->
+            <div class="card shadow-sm mb-3 sticky-top" style="top:0; z-index:1020">
+                <div class="card-body d-flex justify-content-between align-items-center flex-wrap gap-2">
+                    <div class="d-flexs">
+                        <h6 class="fw-bold mb-0">
+                            <span class="material-symbols-outlined me-1">description</span>
+                            ĐIỀU KIỆN TÀU ĐẾN CẢNG – FORM A
+                        </h6>
+                        <small class="text-muted">Báo cáo khi tàu đến cảng / cập cầu / buộc phao</small>
+                    </div>
+                    <div class="d-flex gap-2">
+                        <button type="reset" class="btn btn-outline-secondary btn-sm">
+                            <span class="material-symbols-outlined">restart_alt</span>
+                        </button>
+                        <button type="button" class="btn btn-outline-success btn-sm" id="openConfirm">
+                            <!-- <span class="material-symbols-outlined me-1">send</span> -->
+                            Gửi báo cáo
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row g-3">
+
+                <!-- LEFT -->
+                <div class="col-lg-8">
+
+                    <!-- A1 -->
+                    <div class="card mb-3">
+                        <div class="card-body">
+                            <div class="section-title">
+                                <span class="material-symbols-outlined">location_on</span>
+                                <span class="badge">A1</span>
+                                Tên cảng / Thời điểm EOSP / Vị trí
+                            </div>
+                            <div class="row g-2">
+                                <div class="col-md-4 form-floating"><input class="form-control" required><label>Tên
+                                        cảng</label></div>
+                                <div class="col-md-4 form-floating"><input class="form-control" required><label>Thời
+                                        điểm EOSP</label></div>
+                                <div class="col-md-4 form-floating"><input class="form-control" required><label>Vị
+                                        trí</label></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- A2 -->
+                    <div class="card mb-3">
+                        <div class="card-body">
+                            <div class="section-title">
+                                <span class="material-symbols-outlined">local_gas_station</span>
+                                <span class="badge">A2</span>
+                                Nhiên liệu tại thời điểm EOSP
+                            </div>
+                            <div class="row g-2">
+                                <div class="col-md-4 form-floating"><input class="form-control"
+                                        required><label>FO</label></div>
+                                <div class="col-md-4 form-floating"><input class="form-control"
+                                        required><label>DO</label></div>
+                                <div class="col-md-4 form-floating"><input class="form-control"
+                                        required><label>LO</label></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- A3 -->
+                    <div class="card mb-3">
+                        <div class="card-body">
+                            <div class="section-title">
+                                <span class="material-symbols-outlined">directions_boat</span>
+                                <span class="badge">A3</span>
+                                Đón hoa tiêu
+                            </div>
+                            <div class="row g-2">
+                                <div class="col-md-6 form-floating"><input class="form-control" required><label>Vị trí
+                                        đón hoa tiêu</label></div>
+                                <div class="col-md-6 form-floating"><input class="form-control" required><label>Thời
+                                        điểm hoa tiêu lên tàu</label></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- A4 -->
+                    <div class="card mb-3">
+                        <div class="card-body">
+                            <div class="section-title">
+                                <span class="material-symbols-outlined">speed</span>
+                                <span class="badge">A4</span>
+                                Quãng đường từ noon đến EOSP
+                            </div>
+                            <div class="row g-2">
+                                <div class="col-md-4 form-floating"><input type="number" class="form-control"
+                                        required><label>Quãng đường (NM)</label></div>
+                                <div class="col-md-4 form-floating"><input class="form-control" required><label>Tốc độ
+                                        TB</label></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- A5 -->
+                    <div class="card mb-3">
+                        <div class="card-body">
+                            <div class="section-title">
+                                <span class="material-symbols-outlined">timeline</span>
+                                <span class="badge">A5</span>
+                                Tổng hành trình
+                            </div>
+                            <div class="row g-2">
+                                <div class="col-md-4 form-floating"><input type="number" class="form-control"
+                                        required><label>Tổng quãng đường</label></div>
+                                <div class="col-md-4 form-floating"><input type="number" class="form-control"
+                                        required><label>Tổng thời gian</label></div>
+                                <div class="col-md-4 form-floating"><input class="form-control" required><label>Tốc độ
+                                        TB</label></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- A6 -->
+                    <div class="card mb-3">
+                        <div class="card-body">
+                            <div class="section-title">
+                                <span class="material-symbols-outlined">settings</span>
+                                <span class="badge">A6</span>
+                                Thông số máy chính
+                            </div>
+                            <div class="row g-2">
+                                <div class="col-md-4 form-floating"><input type="number" class="form-control"
+                                        required><label>Tổng vòng quay</label></div>
+                                <div class="col-md-4 form-floating"><input type="number" class="form-control"
+                                        required><label>Vòng quay TB</label></div>
+                                <div class="col-md-4 form-floating"><input type="number" class="form-control"
+                                        required><label>Độ trượt (%)</label></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- A7 -->
+                    <div class="card mb-3">
+                        <div class="card-body">
+                            <div class="section-title">
+                                <span class="material-symbols-outlined">water</span>
+                                <span class="badge">A7</span>
+                                Mớn nước khi tàu đến
+                            </div>
+                            <div class="row g-2">
+                                <div class="col-md-6 form-floating"><input type="number" class="form-control"
+                                        required><label>Mớn mũi</label></div>
+                                <div class="col-md-6 form-floating"><input type="number" class="form-control"
+                                        required><label>Mớn lái</label></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- A8 -->
+                    <div class="card mb-3">
+                        <div class="card-body">
+                            <div class="section-title">
+                                <span class="material-symbols-outlined">anchor</span>
+                                <span class="badge">A8</span>
+                                Thời điểm cập cầu / buộc phao
+                            </div>
+                            <div class="form-floating"><input class="form-control" required><label>Thời điểm</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- A9 -->
+                    <div class="card mb-3">
+                        <div class="card-body">
+                            <div class="section-title">
+                                <span class="material-symbols-outlined">inventory</span>
+                                <span class="badge">A9</span>
+                                ROB thực tế
+                            </div>
+                            <div class="row g-2">
+                                <div class="col form-floating"><input class="form-control" required><label>FO</label>
+                                </div>
+                                <div class="col form-floating"><input class="form-control" required><label>DO</label>
+                                </div>
+                                <div class="col form-floating"><input class="form-control" required><label>LO</label>
+                                </div>
+                                <div class="col form-floating"><input class="form-control"><label>FW</label></div>
+                                <div class="col form-floating"><input class="form-control"><label>BW</label></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- A10 -->
+                    <div class="card mb-3">
+                        <div class="card-body">
+                            <div class="section-title">
+                                <span class="material-symbols-outlined">event</span>
+                                <span class="badge">A10</span>
+                                Dự kiến làm hàng
+                            </div>
+                            <div class="form-floating"><input class="form-control" required><label>Bắt đầu làm
+                                    hàng</label></div>
+                        </div>
+                    </div>
+
+                    <!-- A11 -->
+                    <div class="card mb-3">
+                        <div class="card-body">
+                            <div class="section-title">
+                                <span class="material-symbols-outlined">note</span>
+                                <span class="badge">A11</span>
+                                Nội dung khác
+                            </div>
+                            <div class="form-floating"><textarea class="form-control" rows="6"></textarea></div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- RIGHT -->
+                <div class="col-lg-4">
+                    <div class="card sticky-top" style="top:90px">
+                        <div class="card-body">
+                            <h6 class="fw-bold mb-3">
+                                <span class="material-symbols-outlined me-1">info</span>
+                                Thông tin chung
+                            </h6>
+
+                            <div class="form-floating mb-2"><input type="email" class="form-control"
+                                    required><label>Email người nhận</label></div>
+                            <div class="form-floating mb-2"><input class="form-control" required><label>Tên tàu</label>
+                            </div>
+
+                            <div class="row g-2">
+                                <div class="col-6 form-floating"><input class="form-control" required><label>Cảng
+                                        đi</label></div>
+                                <div class="col-6 form-floating"><input class="form-control" required><label>Cảng
+                                        đến</label></div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </form>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="./js/script.js"></script>
+</body>
+
+</html>

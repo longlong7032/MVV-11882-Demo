@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Báo cáo buổi trưa – Form N</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body class="bg-light">
+
+    <div class="container my-4">
+        <div class="card shadow-sm">
+
+            <!-- HEADER -->
+            <div class="card-header bg-primary text-white sticky-top" style="z-index:1020">
+                <h6 class="mb-1 fw-bold">
+                    BÁO CÁO BUỔI TRƯA – FORM N
+                </h6>
+                <!-- <small>
+                    Thuyền trưởng báo cáo trước khi tàu rời cảng 01 ngày
+                </small> -->
+
+                <div class="mt-3 d-flex justify-content-end gap-2 flex-wrap">
+                    <button type="reset" class="btn btn-secondary" form="reportForm">
+                        Làm lại
+                    </button>
+                    <button type="button" class="btn btn-success" id="openConfirm">
+                        Gửi báo cáo
+                    </button>
+                </div>
+            </div>
+
+
+            <!-- BODY -->
+            <div class="card-body">
+                <form id="reportForm" class="needs-validation" novalidate>
+
+                    <!-- SECTION TEMPLATE -->
+                    <!-- THÔNG TIN CHUNG -->
+                    <div class="card mb-3">
+                        <div class="card-body">
+                            <h6 class="text-primary fw-bold mb-3">THÔNG TIN CHUNG</h6>
+
+                            <div class="form-floating mb-3">
+                                <input type="email" class="form-control" placeholder=" " required>
+                                <label>Email người nhận <span class="text-danger">*</span></label>
+                            </div>
+
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <div class="form-floating">
+                                        <input class="form-control" placeholder=" " required>
+                                        <label>Tên tàu <span class="text-danger">*</span></label>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="form-floating">
+                                        <input class="form-control" placeholder=" " required>
+                                        <label>Cảng đi <span class="text-danger">*</span></label>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="form-floating">
+                                        <input class="form-control" placeholder=" " required>
+                                        <label>Cảng đến <span class="text-danger">*</span></label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- N1 -->
+                    <div class="card mb-3">
+                        <div class="card-body">
+                            <h6 class="text-primary fw-bold mb-3">N1 – Tàu / Ngày giờ</h6>
+                            <div class="row g-2">
+                                <div class="col-md-6">
+                                    <div class="form-floating">
+                                        <input class="form-control" placeholder=" " required>
+                                        <label>Tên tàu</label>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-floating">
+                                        <input type="datetime-local" class="form-control" placeholder=" " required>
+                                        <label>Ngày giờ báo cáo</label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- N2 -->
+                    <div class="card mb-3">
+                        <div class="card-body">
+                            <h6 class="text-primary fw-bold mb-3">N2 – Voyage No</h6>
+                            <div class="form-floating">
+                                <input class="form-control" placeholder=" " required>
+                                <label>Voy No</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- N3 -->
+                    <div class="card mb-3">
+                        <div class="card-body">
+                            <h6 class="text-primary fw-bold mb-3">N3 – Vị trí</h6>
+                            <div class="row g-2">
+                                <div class="form-floating col-md-6">
+                                    <input class="form-control" placeholder=" " required>
+                                    <label>Vị trí (Lat)</label>
+                                </div>
+                                <div class="form-floating col-md-6">
+                                    <input class="form-control" placeholder=" " required>
+                                    <label>Vị trí (Long)</label>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!-- N4 -->
+                    <div class="card mb-3">
+                        <div class="card-body">
+                            <h6 class="text-primary fw-bold mb-3">N4 – Cảng / Vùng neo</h6>
+                            <div class="row g-2">
+                                <div class="col-md-6">
+                                    <div class="form-floating">
+                                        <input class="form-control" placeholder=" ">
+                                        <label>Tên cảng</label>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-floating">
+                                        <input class="form-control" placeholder=" ">
+                                        <label>Vùng neo</label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- N5 -->
+                    <div class="card mb-3">
+                        <div class="card-body">
+                            <h6 class="text-primary fw-bold mb-3">N5 – Hướng đi hiện tại / Hướng tiếp theo</h6>
+                            <div class="row g-2">
+                                <div class="col-md-6">
+                                    <div class="form-floating">
+                                        <input class="form-control" placeholder=" ">
+                                        <label>Hướng hiện tại</label>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-floating">
+                                        <input class="form-control" placeholder=" ">
+                                        <label>Hướng tiếp theo</label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- N6 -->
+                    <div class="card mb-3">
+                        <div class="card-body">
+                            <h6 class="text-primary fw-bold mb-3">
+                                N6 – Hướng gió / Sức gió / Hướng sóng / Độ cao sóng
+                            </h6>
+                            <div class="row g-2">
+                                <div class="col">
+                                    <div class="form-floating"><input class="form-control" placeholder=" "><label>Hướng
+                                            gió</label></div>
+                                </div>
+                                <div class="col">
+                                    <div class="form-floating"><input class="form-control" placeholder=" "><label>Sức
+                                            gió (Bf)</label></div>
+                                </div>
+                                <div class="col">
+                                    <div class="form-floating"><input class="form-control" placeholder=" "><label>Hướng
+                                            sóng</label></div>
+                                </div>
+                                <div class="col">
+                                    <div class="form-floating"><input class="form-control" placeholder=" "><label>Độ cao
+                                            sóng (m)</label></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- N7 -->
+                    <div class="card mb-3">
+                        <div class="card-body">
+                            <h6 class="text-primary fw-bold mb-3">N7 – Tổng lượng hàng chuyên chở (MT)</h6>
+                            <div class="form-floating">
+                                <input type="number" class="form-control" placeholder=" ">
+                                <label>Tổng lượng hàng (MT)</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- N8 -->
+                    <div class="card mb-3">
+                        <div class="card-body">
+                            <h6 class="text-primary fw-bold mb-3">
+                                N8 – Quãng đường đã chạy / Quãng đường còn lại
+                            </h6>
+                            <div class="row g-2">
+                                <div class="col-md-6">
+                                    <div class="form-floating">
+                                        <input class="form-control" placeholder=" ">
+                                        <label>Đã chạy (NM)</label>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-floating">
+                                        <input class="form-control" placeholder=" ">
+                                        <label>Còn lại (NM)</label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- N9 -->
+                    <div class="card mb-3">
+                        <div class="card-body">
+                            <h6 class="text-primary fw-bold mb-3">
+                                N9 – Thời gian đã chạy / Tốc độ trung bình
+                            </h6>
+                            <div class="row g-2">
+                                <div class="col-md-6">
+                                    <div class="form-floating">
+                                        <input class="form-control" placeholder=" ">
+                                        <label>Thời gian chạy (h)</label>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-floating">
+                                        <input class="form-control" placeholder=" ">
+                                        <label>Tốc độ TB (kts)</label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- N10 -->
+                    <div class="card mb-3">
+                        <div class="card-body">
+                            <h6 class="text-primary fw-bold mb-3">
+                                N10 – Cảng đến / ETA / Tốc độ trung bình
+                            </h6>
+                            <div class="row g-2">
+                                <div class="col-md-4">
+                                    <div class="form-floating"><input class="form-control" placeholder=" "><label>Cảng
+                                            đến</label></div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-floating"><input type="datetime-local" class="form-control"
+                                            placeholder=" "><label>ETA</label></div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-floating"><input class="form-control" placeholder=" "><label>Tốc độ
+                                            TB</label></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- N11 -->
+                    <div class="card mb-3">
+                        <div class="card-body">
+                            <h6 class="text-primary fw-bold mb-3">
+                                N11 – RPM & Độ trượt chân vịt
+                            </h6>
+                            <div class="row g-2">
+                                <div class="col-md-4">
+                                    <div class="form-floating"><input class="form-control" placeholder=" "><label>Tổng
+                                            vòng quay</label></div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-floating"><input class="form-control" placeholder=" "><label>RPM
+                                            TB</label></div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-floating"><input class="form-control" placeholder=" "><label>Độ
+                                            trượt (%)</label></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- N12 -->
+                    <div class="card mb-3">
+                        <div class="card-body">
+                            <h6 class="text-primary fw-bold mb-3">
+                                N12 – Fuel Pump Rack / ME Load
+                            </h6>
+                            <div class="row g-2">
+                                <div class="col-md-6">
+                                    <div class="form-floating"><input class="form-control" placeholder=" "><label>Fuel
+                                            Pump Rack</label></div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-floating"><input class="form-control" placeholder=" "><label>ME
+                                            Load (%)</label></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- N13 -->
+                    <div class="card mb-3">
+                        <div class="card-body">
+                            <h6 class="text-primary fw-bold mb-3">
+                                N13 – Tiêu thụ nhiên liệu (Under Way)
+                            </h6>
+                            <div class="row g-2">
+                                <div class="col">
+                                    <div class="form-floating"><input class="form-control" placeholder=" "><label>ME
+                                            LFO</label></div>
+                                </div>
+                                <div class="col">
+                                    <div class="form-floating"><input class="form-control" placeholder=" "><label>ME
+                                            MGO</label></div>
+                                </div>
+                                <div class="col">
+                                    <div class="form-floating"><input class="form-control" placeholder=" "><label>GE
+                                            LFO</label></div>
+                                </div>
+                                <div class="col">
+                                    <div class="form-floating"><input class="form-control" placeholder=" "><label>GE
+                                            MGO</label></div>
+                                </div>
+                                <div class="col">
+                                    <div class="form-floating"><input class="form-control"
+                                            placeholder=" "><label>Boiler</label></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- N14 -->
+                    <div class="card mb-3">
+                        <div class="card-body">
+                            <h6 class="text-primary fw-bold mb-3">
+                                N14 – Tiêu thụ nhiên liệu (Not Under Way)
+                            </h6>
+                            <div class="row g-2">
+                                <div class="col">
+                                    <div class="form-floating"><input class="form-control"
+                                            placeholder=" "><label>ME</label></div>
+                                </div>
+                                <div class="col">
+                                    <div class="form-floating"><input class="form-control"
+                                            placeholder=" "><label>GE</label></div>
+                                </div>
+                                <div class="col">
+                                    <div class="form-floating"><input class="form-control"
+                                            placeholder=" "><label>Boiler</label></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- N15 -->
+                    <div class="card mb-3">
+                        <div class="card-body">
+                            <h6 class="text-primary fw-bold mb-3">N15 – Tiêu thụ LO / FW</h6>
+                            <div class="row g-2">
+                                <div class="col-md-6">
+                                    <div class="form-floating"><input class="form-control" placeholder=" "><label>LO
+                                            (MT)</label></div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-floating"><input class="form-control" placeholder=" "><label>FW
+                                            (MT)</label></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- N16 -->
+                    <div class="card mb-3">
+                        <div class="card-body">
+                            <h6 class="text-primary fw-bold mb-3">N16 – Tổng điện bờ sử dụng (KWh)</h6>
+                            <div class="form-floating">
+                                <input class="form-control" placeholder=" ">
+                                <label>KWh</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- N17 -->
+                    <div class="card mb-3">
+                        <div class="card-body">
+                            <h6 class="text-primary fw-bold mb-3">N17 – ROB (LFO / MGO / LO / FW)</h6>
+                            <div class="row g-2">
+                                <div class="col">
+                                    <div class="form-floating"><input class="form-control"
+                                            placeholder=" "><label>LFO</label></div>
+                                </div>
+                                <div class="col">
+                                    <div class="form-floating"><input class="form-control"
+                                            placeholder=" "><label>MGO</label></div>
+                                </div>
+                                <div class="col">
+                                    <div class="form-floating"><input class="form-control"
+                                            placeholder=" "><label>LO</label></div>
+                                </div>
+                                <div class="col">
+                                    <div class="form-floating"><input class="form-control"
+                                            placeholder=" "><label>FW</label></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- N18 -->
+                    <div class="card mb-3">
+                        <div class="card-body">
+                            <select name="" id="">
+                                <option value=""> 1.1 Tải FO (Giờ)</option>
+                            </select>
+                            <input type="number">
+                        </div>
+                    </div>
+            </div>
+
+            <!-- N19 -->
+            <div class="card mb-3">
+                <div class="card-body">
+                    <h6 class="text-primary fw-bold mb-3">N19 – Nhiên liệu nhận (LFO / MGO)</h6>
+                    <div class="row g-2">
+                        <div class="col-md-4">
+                            <div class="form-floating">
+                                <input class="form-control" placeholder=" ">
+                                <label>LFO</label>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="form-floating">
+                                <input class="form-control" placeholder=" ">
+                                <label>MGO</label>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="form-floating">
+                                <input class="form-control" placeholder=" ">
+                                <label>LO</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- N20 -->
+            <div class="card mb-4">
+                <div class="card-body">
+                    <h6 class="text-primary fw-bold mb-3">N20 – Nội dung khác</h6>
+                    <textarea class="form-control" rows="3" placeholder="Ghi chú thêm (nếu có)"></textarea>
+                </div>
+            </div>
+
+            </form>
+        </div>
+    </div>
+    </div>
+
+    <!-- MODAL -->
+    <div class="modal fade" id="confirmModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h6 class="modal-title fw-bold">Xác nhận gửi báo cáo</h6>
+                    <button class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p>Vui lòng kiểm tra thông tin trước khi gửi.</p>
+                    <div class="alert alert-warning mb-0">
+                        Tự huỷ sau <strong id="countdown">30</strong> giây
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-outline-secondary" data-bs-dismiss="modal">Huỷ</button>
+                    <button class="btn btn-primary" id="confirmSubmit">Xác nhận gửi</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        (() => {
+            const form = document.getElementById('reportForm')
+            const openBtn = document.getElementById('openConfirm')
+            const confirmBtn = document.getElementById('confirmSubmit')
+            const countdownEl = document.getElementById('countdown')
+            const modal = new bootstrap.Modal(document.getElementById('confirmModal'))
+
+            let timer, time = 30
+
+            const startCountdown = () => {
+                time = 30
+                countdownEl.textContent = time
+                timer = setInterval(() => {
+                    time--
+                    countdownEl.textContent = time
+                    if (time === 0) {
+                        clearInterval(timer)
+                        modal.hide()
+                    }
+                }, 1000)
+            }
+
+            openBtn.addEventListener('click', () => {
+                if (!form.checkValidity()) {
+                    form.classList.add('was-validated')
+                    return
+                }
+                modal.show()
+                startCountdown()
+            })
+
+            confirmBtn.addEventListener('click', () => {
+                clearInterval(timer)
+                form.submit()
+            })
+        })()
+    </script>
+
+</body>
+
+</html>
